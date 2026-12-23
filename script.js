@@ -1,126 +1,176 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // ══════════════════════════════════════
     // THEME TOGGLE — persists in localStorage
+    // (the saved theme is applied by the small inline script in <head>)
     // ══════════════════════════════════════
-    const html = document.documentElement;
-    const toggleBtn = document.getElementById('theme-toggle');
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+        const syncThemeButton = () =>
+            themeBtn.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+        syncThemeButton();
 
-    // Restore saved theme or default to dark
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', savedTheme);
-
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-            const current = html.getAttribute('data-theme');
-            const next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
+        themeBtn.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+            syncThemeButton();
         });
     }
 
     // ══════════════════════════════════════
-    // MOBILE NAV TOGGLE
+    // MOBILE MENU + DROP-DOWNS
     // ══════════════════════════════════════
+    const nav = document.getElementById('main-nav');
     const navToggle = document.querySelector('.nav-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    if (navToggle && navLinks) {
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+    const navMenu = document.getElementById('nav-menu');
+
+    const setMenu = (open) => {
+        if (!navToggle || !navMenu) return;
+        navMenu.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+
+        // Following a link closes the mobile menu and any open drop-down
+        navMenu.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href^="#"]');
+            if (!link) return;
+            setMenu(false);
+            link.blur();
         });
-        navLinks.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => navLinks.classList.remove('active'));
+
+        // Tapping outside the open mobile menu closes it
+        document.addEventListener('click', (e) => {
+            if (navMenu.classList.contains('open') && nav && !nav.contains(e.target)) setMenu(false);
+        });
+
+        // Returning to a wide screen resets the mobile menu
+        window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => {
+            if (e.matches) setMenu(false);
         });
     }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (navMenu && navMenu.classList.contains('open')) {
+            setMenu(false);
+            navToggle.focus();
+        } else if (document.activeElement && document.activeElement.closest('.has-dropdown')) {
+            document.activeElement.blur();
+        }
+    });
 
     // ══════════════════════════════════════
     // BACK TO TOP BUTTON
     // ══════════════════════════════════════
     const topBtn = document.getElementById('back-to-top');
     if (topBtn) {
-        window.addEventListener('scroll', () => {
-            topBtn.classList.toggle('visible', window.scrollY > 400);
-        }, { passive: true });
-
         topBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         });
     }
 
     // ══════════════════════════════════════
     // ACTIVE NAV LINK ON SCROLL
+    // Highlights the current section and, inside a drop-down, the current sub-section.
     // ══════════════════════════════════════
-    const sections = document.querySelectorAll('section[id], footer[id]');
-    const allNavLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const topLinks = navLinks.filter((a) => !a.closest('.dropdown'));
+    const subLinks = navLinks.filter((a) => a.closest('.dropdown'));
+    const targetOf = (a) => document.getElementById(a.getAttribute('href').slice(1));
+    const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(sec => {
-            if (window.scrollY >= sec.offsetTop - 100) {
-                current = sec.getAttribute('id');
-            }
+    // The link whose target starts last above the reading line (ties keep the first one)
+    const pickActive = (links, line) => {
+        let best = null;
+        let bestTop = -Infinity;
+        links.forEach((a) => {
+            const target = targetOf(a);
+            if (!target) return;
+            const top = pageTop(target);
+            if (top <= line && top > bestTop + 1) { best = a; bestTop = top; }
         });
-        allNavLinks.forEach(link => {
-            link.classList.toggle('nav-active', link.getAttribute('href') === '#' + current);
+        return best;
+    };
+
+    const onScrollUpdate = () => {
+        const navHeight = nav ? nav.offsetHeight : 0;
+        const line = window.scrollY + navHeight + window.innerHeight * 0.2;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+        const activeTop = atBottom ? topLinks[topLinks.length - 1] : pickActive(topLinks, line);
+        const section = activeTop ? targetOf(activeTop) : null;
+        const activeSub = (!atBottom && section)
+            ? pickActive(subLinks.filter((a) => section.contains(targetOf(a))), line)
+            : null;
+
+        navLinks.forEach((a) => {
+            a.classList.toggle('nav-active', a === activeTop || a === activeSub);
+            if (a === activeTop) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
         });
-    }, { passive: true });
+
+        if (topBtn) topBtn.classList.toggle('visible', window.scrollY > 500);
+        if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
+    };
+
+    let ticking = false;
+    const requestUpdate = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { onScrollUpdate(); ticking = false; });
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    onScrollUpdate();
 
     // ══════════════════════════════════════
     // SCROLL-TRIGGERED FADE-IN
     // ══════════════════════════════════════
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.05 });
+    const revealEls = document.querySelectorAll('.reveal');
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
 
-    const animEls = document.querySelectorAll(
-        '.research-card, .oppo-card, .pub-card, .tool-category, .teaching-item, .timeline-item'
-    );
-    animEls.forEach((el, i) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(14px)';
-        el.style.transition = `opacity 0.4s ease ${(i % 4) * 0.06}s, transform 0.4s ease ${(i % 4) * 0.06}s`;
-        observer.observe(el);
-    });
-	document.getElementById('current-year').textContent = new Date().getFullYear();
+        revealEls.forEach((el) => {
+            // Stagger cards that sit side by side
+            const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+            el.style.setProperty('--reveal-delay', `${(siblings.indexOf(el) % 3) * 80}ms`);
+            observer.observe(el);
+        });
+    } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
 
     // ══════════════════════════════════════
-	// PROFILE PHOTO SMOOTH CROSSFADE
-	// ══════════════════════════════════════
-	const photoContainer = document.querySelector('.profile-photo');
-	if (photoContainer) {
-		const photos = ['ashta1.webp', 'ashta11.webp', 'ashta111.webp'];
-		const imgEls = photoContainer.querySelectorAll('img');
-		const frontImg = imgEls[0];
-		const backImg = imgEls[1];
-		let currentIndex = 0;
+    // "UPCOMING" BADGES — shown until the date in data-until="YYYY-MM-DD"
+    // ══════════════════════════════════════
+    const now = new Date();
+    document.querySelectorAll('[data-until]').forEach((el) => {
+        const end = new Date(`${el.dataset.until}T23:59:59`);
+        if (Number.isNaN(end.getTime()) || now > end) return;
+        const badge = document.createElement('span');
+        badge.className = 'pill pill-upcoming';
+        badge.innerHTML = '<span class="dot" aria-hidden="true"></span>Upcoming';
+        (el.querySelector('.status-slot') || el).appendChild(badge);
+    });
 
-		setInterval(() => {
-			// Prepare next image on the hidden layer
-			const nextIndex = (currentIndex + 1) % photos.length;
-			backImg.src = photos[nextIndex];
-
-			// Crossfade: front fades out, back fades in
-			frontImg.classList.remove('fade-in');
-			frontImg.classList.add('fade-out');
-			backImg.classList.remove('fade-out');
-			backImg.classList.add('fade-in');
-
-			// After transition completes, swap roles
-			setTimeout(() => {
-				frontImg.src = photos[nextIndex];
-				frontImg.classList.remove('fade-out');
-				frontImg.classList.add('fade-in');
-				backImg.classList.remove('fade-in');
-				backImg.classList.add('fade-out');
-				currentIndex = nextIndex;
-			}, 1300); // slightly longer than the 1.2s CSS transition
-
-		}, 15000); // swap every 15 seconds
-	}
+    // ══════════════════════════════════════
+    // FOOTER YEAR
+    // ══════════════════════════════════════
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = String(now.getFullYear());
 });

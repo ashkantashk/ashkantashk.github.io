@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-97VF9W9PHW"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-97VF9W9PHW');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Apply the saved theme before the first paint (same setting as the homepage) -->
+    <script>
+      (function () {
+        var root = document.documentElement, theme = 'light';
+        root.classList.add('js');
+        try { if (localStorage.getItem('theme') === 'dark') theme = 'dark'; } catch (e) {}
+        root.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <link rel="icon" href="favicon_gold.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon_gold.svg">
+
+    <title>Curriculum Vitae — Ashkan Tashk | DTU Compute</title>
+    <meta name="description" content="Curriculum vitae of Ashkan Tashk, Postdoctoral Researcher at DTU Compute, Technical University of Denmark: work experience, education, publications, teaching and supervision, academic service, funding and awards.">
+    <meta name="author" content="Ashkan Tashk">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://ashkantashk.github.io/cv.html">
+
+    <!-- ── Open Graph (Facebook, LinkedIn sharing) ── -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Curriculum Vitae — Ashkan Tashk">
+    <meta property="og:description" content="Work experience, education, publications, teaching and academic service of Ashkan Tashk, Postdoctoral Researcher at DTU Compute.">
+    <meta property="og:url" content="https://ashkantashk.github.io/cv.html">
+    <meta property="og:image" content="https://ashkantashk.github.io/ashta111.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="540">
+    <meta property="og:image:height" content="501">
+    <meta property="og:image:alt" content="Ashkan Tashk in a pink sweater, standing by the sea">
+    <meta property="og:site_name" content="Ashkan Tashk — Academic Profile">
+    <meta property="profile:first_name" content="Ashkan">
+    <meta property="profile:last_name" content="Tashk">
+
+    <!-- ── Twitter Card ── -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Curriculum Vitae — Ashkan Tashk">
+    <meta name="twitter:description" content="Work experience, education, publications, teaching and academic service of Ashkan Tashk, Postdoctoral Researcher at DTU Compute.">
+    <meta name="twitter:image" content="https://ashkantashk.github.io/ashta111.jpg">
+    <meta name="twitter:image:alt" content="Ashkan Tashk in a pink sweater, standing by the sea">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cv.css">
+    <script defer src="script.js"></script>
+    <script defer src="cv.js"></script>
+</head>
+<body class="cv-page">
+
+    <!-- ========== ICON SPRITE (referenced below with <use href="#i-…">) ========== -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-cv" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></g></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></g></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/></g></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></g></symbol>
+    </svg>
+
+    <a class="skip-link" href="#cv-content">Skip to content</a>
+
+    <!-- ========== TOP NAV BAR (same menu as the homepage) ========== -->
+    <nav id="main-nav" aria-label="Main">
+        <div class="nav-inner">
+            <a href="./" class="nav-brand">Ashkan <span>Tashk</span></a>
+
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="./#about">About</a></li>
+                    <li class="has-dropdown">
+                        <a href="./#projects">Projects<svg class="caret" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+                        <ul class="dropdown">
+                            <li><a href="./#current-projects">Current Projects</a></li>
+                            <li><a href="./#other-projects">Other Projects</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="./#publications">Publications</a></li>
+                    <li><a href="./#service">Service</a></li>
+                    <li class="has-dropdown">
+                        <a href="./#teaching">Teaching<svg class="caret" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+                        <ul class="dropdown">
+                            <li><a href="./#courses">Courses &amp; Supervision</a></li>
+                            <li><a href="./#opportunities">Thesis Opportunities</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="./#experience">Experience<svg class="caret" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+                        <ul class="dropdown">
+                            <li><a href="./#positions">Positions</a></li>
+                            <li><a href="./#education">Education</a></li>
+                            <li><a href="./#skills">Methods &amp; Tools</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="./#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a class="nav-cv" href="cv.html" aria-current="page">
+                        <svg class="icon" aria-hidden="true"><use href="#i-cv"/></svg>CV
+                    </a>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle light/dark mode">
+                        <!-- Sun icon (shown in dark mode → click to go light) -->
+                        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <!-- Moon icon (shown in light mode → click to go dark) -->
+                        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== CV HEADER (name, title and date come from cv.md) ========== -->
+    <header class="cv-hero">
+        <div class="container cv-hero-grid">
+            <div class="cv-hero-text">
+                <p class="eyebrow">Curriculum Vitae</p>
+                <h1 class="cv-name" id="cv-name">Ashkan Tashk</h1>
+                <p class="cv-tagline" id="cv-tagline">Postdoctoral Researcher · Cognitive Systems Section, DTU Compute, Technical University of Denmark</p>
+                <div class="cv-intro" id="cv-intro"></div>
+                <p class="cv-updated" id="cv-updated" hidden><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span></span></p>
+                <div class="cv-actions">
+                    <button class="btn btn-primary" id="cv-print" type="button" title="Opens the print window: choose “Save as PDF” as the printer">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Save as PDF
+                    </button>
+                    <a class="btn btn-ghost" href="./">
+                        <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Homepage
+                    </a>
+                </div>
+            </div>
+            <div class="cv-photo">
+                <img src="ashta111.webp" width="540" height="501" alt="Ashkan Tashk" fetchpriority="high">
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container cv-layout">
+
+        <!-- Side menu: filled from the ## and ### headings of cv.md -->
+        <nav class="cv-toc" id="cv-toc" aria-label="CV sections">
+            <button class="cv-toc-toggle" type="button" aria-expanded="false" aria-controls="cv-toc-panel">
+                <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+                <span class="cv-toc-current">Contents</span>
+                <svg class="caret" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="cv-toc-panel" id="cv-toc-panel">
+                <p class="cv-toc-title">On this page</p>
+                <ol class="cv-toc-list"></ol>
+            </div>
+        </nav>
+
+        <!-- The CV itself: cv.js reads cv.md and puts it here -->
+        <article class="cv-doc" id="cv-content" aria-busy="true">
+            <p class="cv-loading cv-js-only">Loading the CV…</p>
+            <noscript><p class="cv-loading">This page needs JavaScript to show the CV. You can read the <a href="cv.md">plain-text version</a> instead.</p></noscript>
+        </article>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="current-year">2026</span> Ashkan Tashk · DTU Compute, Cognitive Systems Section</p>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+</body>
+</html>
