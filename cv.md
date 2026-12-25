@@ -16,7 +16,7 @@
 
 Postdoctoral Researcher · Cognitive Systems Section, DTU Compute, Technical University of Denmark
 
-Last updated: 23 December 2026
+Last updated: 25 December 2026
 
 ## Profile
 
@@ -25,7 +25,7 @@ Last updated: 23 December 2026
 - **Website:** [ashkantashk.github.io](https://ashkantashk.github.io/)
 - **Profiles:** [Google Scholar](https://scholar.google.com/citations?user=r_WC0AUAAAAJ&hl=en) (h-index 14) · [ORCID 0000-0001-5220-3609](https://orcid.org/0000-0001-5220-3609) · [DBLP](https://dblp.org/pid/40/9144.html) · [GitHub](https://github.com/ashkantashk) · [LinkedIn](https://dk.linkedin.com/in/ashkan-tashk-ph-d-smieee-118b8194)
 
-I am a researcher passionate about machine learning, applied AI, and data science. I have a strong background in digital image and signal processing in different fields including biomedical and analytical applications. I hold a Ph.D. in Electrical Engineering, with numerous publications in international journals.
+I am a researcher passionate about machine learning, applied AI, and data science. I have a strong background in digital image and signal processing in different fields including biomedical and analytical applications. I hold a Ph.D. in Electrical Engineering (Telecommunications), with numerous publications in international journals.
 
 I’ve worked on several national and international projects, including a six-month internship at IPE, KIT, Germany, where I developed software for 3D image segmentation using USCT technology. I also have experience as a senior researcher in digital image processing and a telecommunication expert at Fars Regional Power Company, with expertise in monitoring power electric dispatching signals transmitting between power stations including Vestas’s wind turbines.
 
@@ -77,7 +77,7 @@ Machine learning and applied AI · large language models (LLMs) and prompt engin
 1. C. M. A. Ilyas, **A. Tashk**, S. Beier, and P. Bækgaard, “Cross-Modal Analysis of Typography Effects on Visual Attention based on TVA and Task-Evoked Pupillary Responses (TEPR),” in *Proc. ACM Symposium on Eye Tracking Research and Applications (ETRA ’26)*, COGAIN workshop, Marrakech, Morocco, June 1–4, 2026. [doi:10.1145/3797246.3804835](https://doi.org/10.1145/3797246.3804835)
 2. Md. S. Hossain, **A. Tashk**, C. M. A. Ilyas, F. Kabir, and P. Bækgaard, “Unsupervised Profiling of L2 Reading from Eye Tracking Data in the MECO-L2 Dataset,” in *Proc. ACM Symposium on Eye Tracking Research and Applications (ETRA ’26)*, MultiplEYE workshop, Marrakech, Morocco, June 1–4, 2026. [doi:10.1145/3797246.3805483](https://doi.org/10.1145/3797246.3805483)
 3. Md. S. Hossain, **A. Tashk**, C. M. A. Ilyas, F. Kabir, and P. Bækgaard, “Incremental Feature Analysis for Reading Pattern Detection: A Systematic Evaluation of Behavioral Indicators in L2 Eye-Tracking,” in *Multimodal Signal Processing for Attentional Resource Cognition (MSPARC) workshop, IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP ’26)*, Barcelona, Spain, May 4, 2026. [doi:10.1109/ICASSP55912.2026.11460409](https://doi.org/10.1109/ICASSP55912.2026.11460409)
-4. **A. Tashk**, C. M. A. Ilyas, B. Cooreman, S. Beier, and P. Bækgaard, “Native Language Identification from Gaze: Logistic Regression vs. BERT on MECO-L2,” in *Proc. IEEE 7th International Conference on Cybernetics, Cognition and Machine Learning Applications (ICCCMLA ’25)*, Elmshorn, Germany, Nov. 1–2, 2025, pp. 1–8. [doi:10.1109/ICCCMLA66092.2025.11581283](https://doi.org/10.1109/ICCCMLA66092.2025.11581283)
+4. **A. Tashk**, C. M. A. Ilyas, B. Cooreman, S. Beier, and P. Bækgaard, “Native Language Identification from Gaze: Logistic Regression vs. BERT on MECO-L2,” in *Proc. IEEE 7th International Conference on Cybernetics, Cognition and Machine Learning Applications (ICCCMLA ’25)*, Hamburg, Germany, Nov. 1–2, 2025, pp. 1–8. [doi:10.1109/ICCCMLA66092.2025.11581283](https://doi.org/10.1109/ICCCMLA66092.2025.11581283)
 5. C. M. A. Ilyas, S.-E. Noor, **A. Tashk**, B. Cooreman, S. Beier, and P. Bækgaard, “Reading the Reader’s Mind through Eye Tracking: Can AI Generated Texts Match Human Authors?” in *Proc. ACM Symposium on Eye Tracking Research and Applications (ETRA ’25)*, MultiplEYE workshop, Tokyo, Japan, May 26–29, 2025. [doi:10.1145/3715669.3726846](https://doi.org/10.1145/3715669.3726846)
 6. H. E. Jensen, C. M. A. Ilyas, **A. Tashk**, B. Cooreman, S. Beier, and P. Bækgaard, “Context Preservation Through Eye Tracking: Adaptive Reading Application Design for an Optimal Reading Experience,” in *Proc. ACM Symposium on Eye Tracking Research and Applications (ETRA ’25)*, COGAIN, Tokyo, Japan, May 26–29, 2025. [doi:10.1145/3715669.3725897](https://doi.org/10.1145/3715669.3725897)
 7. **A. Tashk** and M. A. Alavianmehr, “Enhanced Pedestrian Detection and Tracking Using Multi-Person Pose Extraction and Deep Convolutional LSTM Network,” *20th IEEE International Conference on Green Computing and Communications (GreenCom ’24)*, Copenhagen, Denmark, Aug. 19–22, 2024. [doi:10.1109/iThings-GreenCom-CPSCom-SmartData-Cybermatics62450.2024.00079](https://doi.org/10.1109/iThings-GreenCom-CPSCom-SmartData-Cybermatics62450.2024.00079)
@@ -189,13 +189,13 @@ Reviewer for international journals, sorted by impact factor. Verified review re
 | Journal | Publisher | Reviewer since | Impact factor (year) |
 | --- | --- | --- | --- |
 | IEEE Transactions on Medical Imaging (IEEE-TMI) | IEEE | before 2017 | 12.4 (2025) |
-| Applied Soft Computing (ASOC) | Elsevier | 2024 | 7.8 (2025) |
-| Computers and Electrical Engineering (COMPLECENG) | Elsevier | 2023 | 5.5 (2025) |
-| Scientific Reports | Springer Nature | — | 4.9 (2025) |
+| Applied Soft Computing (ASOC) | Elsevier | before 2024 | 7.8 (2025) |
+| Computers and Electrical Engineering (COMPLECENG) | Elsevier | before 2023 | 5.5 (2025) |
+| Scientific Reports | Springer Nature | about 2022 | 4.9 (2025) |
 | Journal of Real-Time Image Processing (JRTIP) | Springer | 2020 | 4.9 (2025) |
-| IEEE Access | IEEE | — | 4.2 (2025) |
-| Journal of Systems and Software (JSS) | Elsevier | — | 3.8 (2025) |
-| Proceedings of the IMechE, Part C: Journal of Mechanical Engineering Science (JMES) | Sage | — | 1.7 (2024) |
+| IEEE Access | IEEE | about 2023 | 4.2 (2025) |
+| Journal of Systems and Software (JSS) | Elsevier | about 2019 | 3.8 (2025) |
+| Proceedings of the IMechE, Part C: Journal of Mechanical Engineering Science (JMES) | Sage | about 2021 | 1.7 (2024) |
 | Iranian Journal of Science and Technology, Transactions of Electrical Engineering (ISTE) | Springer | 2019 | 1.6 (2025) |
 | Multimedia Tools and Applications (MTAP) | Springer | 2019 | — |
 
